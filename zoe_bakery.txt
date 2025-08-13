@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zoe Bakery — Fresh Bakes & Cakes</title>
+  <meta name="description" content="Zoe Bakery: fresh artisan breads, pastries, cakes and coffee. Order online quickly and easily." />
+  <style>
+    :root{
+      --bg:#fffaf5; --card:#ffffff; --ink:#1f2937; --ink-soft:#6b7280; --brand:#f59e0b; --brand-dark:#b45309; --ok:#16a34a; --danger:#ef4444; --muted:#f3f4f6;
+      --radius:16px; --shadow:0 8px 24px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff7ed, var(--bg));}
+    header{position:sticky;top:0;backdrop-filter:saturate(160%) blur(8px);background:rgba(255,250,245,.8);border-bottom:1px solid #f1f5f9;z-index:20}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+    .logo{width:40px;height:40px;border-radius:50%;background:conic-gradient(from 0deg,var(--brand),#fde68a,var(--brand));display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 6px 18px rgba(245,158,11,.35)}
+    .brand h1{font-size:1.2rem;line-height:1.1;margin:0}
+    .navbtns{display:flex;gap:8px}
+    .btn{appearance:none;border:0;border-radius:999px;padding:10px 14px;font-weight:600;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.05);background:var(--card);transition:.2s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:var(--brand);color:#fff}
+
+    .hero{padding:36px 0 10px}
+    .hero .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;gap:24px;padding:24px}
+    .hero h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 8px}
+    .hero p{color:var(--ink-soft);margin:0}
+    .chip{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:6px 10px;font-weight:700;font-size:.8rem}
+    .imgbox{border-radius:14px;overflow:hidden;background:#fff0;min-height:180px}
+    .imgbox img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 26px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+    .item h3{margin:8px 0 6px;font-size:1.05rem}
+    .price{font-weight:800}
+    .muted{color:var(--ink-soft);font-size:.9rem}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .qty{display:flex;align-items:center;gap:6px}
+    .mini{padding:6px 10px;font-size:.9rem}
+
+    .layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    .cart{position:sticky;top:72px}
+    .cart h3{margin:0 0 6px}
+    .cart ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+    .cart li{display:flex;justify-content:space-between;gap:8px;background:var(--muted);padding:10px;border-radius:12px}
+    .total{display:flex;justify-content:space-between;font-weight:800;border-top:1px dashed #e5e7eb;margin-top:8px;padding-top:8px}
+
+    form{display:grid;gap:10px;margin-top:12px}
+    label{font-weight:600}
+    input, textarea, select{width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:12px;background:#fff}
+    textarea{min-height:90px}
+    .help{font-size:.85rem;color:var(--ink-soft)}
+
+    footer{margin:28px 0 60px;text-align:center;color:var(--ink-soft)}
+
+    @media (max-width:900px){.hero .card,.layout{grid-template-columns:1fr}}
+    @media (max-width:680px){.grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a href="#top" class="brand">
+          <div class="logo">Z</div>
+          <h1>Zoe Bakery<br><span class="muted" style="font-weight:500">Fresh · Local · Lovely</span></h1>
+        </a>
+        <div class="navbtns">
+          <a class="btn" href="#menu">Menu & Prices</a>
+          <a class="btn" href="#order">Order</a>
+          <a class="btn primary" href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div class="card">
+        <div>
+          <span class="chip">Baked fresh every morning</span>
+          <h2>Welcome to <strong>Zoe Bakery</strong> — your neighbourhood stop for warm bread, flaky pastries, and celebration cakes.</h2>
+          <p>Simple buttons. Clear prices. Fast ordering.</p>
+        </div>
+        <div class="imgbox">
+          <img alt="Fresh pastries and bread" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1200&auto=format&fit=crop" />
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="layout">
+      <div>
+        <h2 style="margin:0 0 6px">Menu & Prices</h2>
+        <p class="muted" style="margin:0 0 14px">Tap <em>Add</em> to put items in your cart.</p>
+
+        <div class="grid">
+          <!-- Item template copies -->
+          <article class="card item" data-id="croissant" data-name="Butter Croissant" data-price="2.50">
+            <div class="imgbox"><img alt="Butter croissant" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop"></div>
+            <h3>Butter Croissant <span class="price">£2.50</span></h3>
+            <p class="muted">Flaky, buttery and baked daily.</p>
+            <div class="row">
+              <div class="qty">
+                <button class="btn mini" data-act="dec">−</button>
+                <span class="muted" data-qty>1</span>
+                <button class="btn mini" data-act="inc">+</button>
+              </div>
+              <button class="btn primary" data-act="add">Add</button>
+            </div>
+          </article>
+
+          <article class="card item" data-id="sourdough" data-name="Sourdough Loaf" data-price="3.80">
+            <div class="imgbox"><img alt="Sourdough loaf" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=1200&auto=format&fit=crop"></div>
+            <h3>Sourdough Loaf <span class="price">£3.80</span></h3>
+            <p class="muted">Slow-fermented for great flavour.</p>
+            <div class="row">
+              <div class="qty">
+                <button class="btn mini" data-act="dec">−</button>
+                <span class="muted" data-qty>1</span>
+                <button class="btn mini" data-act="inc">+</button>
+              </div>
+              <button class="btn primary" data-act="add">Add</button>
+            </div>
+          </article>
+
+          <article class="card item" data-id="cupcake" data-name="Vanilla Cupcake" data-price="2.20">
+            <div class="imgbox"><img alt="Vanilla cupcake" src="https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1200&auto=format&fit=crop"></div>
+            <h3>Vanilla Cupcake <span class="price">£2.20</span></h3>
+            <p class="muted">Soft sponge with buttercream swirl.</p>
+            <div class="row">
+              <div class="qty">
+                <button class="btn mini" data-act="dec">−</button>
+                <span class="muted" data-qty>1</span>
+                <button class="btn mini" data-act="inc">+</button>
+              </div>
+              <button class="btn primary" data-act="add">Add</button>
+            </div>
+          </article>
+
+          <article class="card item" data-id="cheesecake" data-name="Cheesecake Slice" data-price="3.50">
+            <div class="imgbox"><img alt="Cheesecake slice" src="https://images.unsplash.com/photo-1551022373-4c03ede3f2c2?q=80&w=1200&auto=format&fit=crop"></div>
+            <h3>Cheesecake Slice <span class="price">£3.50</span></h3>
+            <p class="muted">Creamy, rich & irresistible.</p>
+            <div class="row">
+              <div class="qty">
+                <button class="btn mini" data-act="dec">−</button>
+                <span class="muted" data-qty>1</span>
+                <button class="btn mini" data-act="inc">+</button>
+              </div>
+              <button class="btn primary" data-act="add">Add</button>
+            </div>
+          </article>
+
+          <article class="card item" data-id="coffee" data-name="Coffee" data-price="2.00">
+            <div class="imgbox"><img alt="Coffee" src="https://images.unsplash.com/photo-1503481766315-7a586b20f66a?q=80&w=1200&auto=format&fit=crop"></div>
+            <h3>Coffee <span class="price">£2.00</span></h3>
+            <p class="muted">Freshly brewed, hot or iced.</p>
+            <div class="row">
+              <div class="qty">
+                <button class="btn mini" data-act="dec">−</button>
+                <span class="muted" data-qty>1</span>
+                <button class="btn mini" data-act="inc">+</button>
+              </div>
+              <button class="btn primary" data-act="add">Add</button>
+            </div>
+          </article>
+
+          <article class="card item" data-id="customcake" data-name="Custom Celebration Cake" data-price="25.00">
+            <div class="imgbox"><img alt="Custom cake" src="https://images.unsplash.com/photo-1519861531473-9200262188bf?q=80&w=1200&auto=format&fit=crop"></div>
+            <h3>Custom Cake <span class="price">from £25.00</span></h3>
+            <p class="muted">Choose size, flavour & message.</p>
+            <div class="row">
+              <div class="qty">
+                <button class="btn mini" data-act="dec">−</button>
+                <span class="muted" data-qty>1</span>
+                <button class="btn mini" data-act="inc">+</button>
+              </div>
+              <button class="btn primary" data-act="add">Add</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside class="cart" aria-live="polite">
+        <div class="card">
+          <h3>Your Cart</h3>
+          <ul id="cartList"></ul>
+          <div class="total"><span>Total</span><span id="cartTotal">£0.00</span></div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn" id="clearCart" type="button">Clear</button>
+            <button class="btn primary" id="checkoutBtn" type="button">Checkout</button>
+          </div>
+          <p class="help">Tip: You can change quantities after adding items.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="order" class="layout" style="margin-top:10px">
+      <div class="card">
+        <h2 style="margin:0 0 6px">Order Details</h2>
+        <p class="muted" style="margin:0 0 12px">Enter your info and send your order. We’ll confirm by email or WhatsApp.</p>
+        <form id="orderForm">
+          <div>
+            <label for="name">Full name</label>
+            <input id="name" name="name" required placeholder="e.g. Vagner de Souza" />
+          </div>
+          <div class="row">
+            <div style="flex:1">
+              <label for="phone">Phone / WhatsApp</label>
+              <input id="phone" name="phone" required placeholder="e.g. 07123 456789" />
+            </div>
+            <div style="flex:1">
+              <label for="email">Email</label>
+              <input id="email" type="email" name="email" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div>
+            <label for="address">Pickup or Delivery Address</label>
+            <textarea id="address" name="address" required placeholder="e.g. 10 Baker St, London"></textarea>
+          </div>
+          <div class="row">
+            <div style="flex:1">
+              <label for="method">Method</label>
+              <select id="method" name="method">
+                <option>Pickup</option>
+                <option>Delivery</option>
+              </select>
+            </div>
+            <div style="flex:1">
+              <label for="time">Preferred time</label>
+              <input id="time" name="time" placeholder="e.g. Today 4pm" />
+            </div>
+          </div>
+          <div>
+            <label for="notes">Order notes (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Allergies, writing on cake, etc."></textarea>
+          </div>
+
+          <input type="hidden" id="cartData" name="cartData" />
+          <div class="row">
+            <button class="btn" type="button" id="emailOrder">Email Order</button>
+            <button class="btn primary" type="button" id="whatsappOrder">WhatsApp Order</button>
+          </div>
+          <p class="help">No online payment here yet — pay on pickup or delivery.</p>
+        </form>
+      </div>
+
+      <div id="contact" class="card">
+        <h2 style="margin:0 0 6px">Contact & Hours</h2>
+        <p class="muted" style="margin:0 0 10px">123 Sweet Lane, London • Open Tue–Sun 7:30–17:30</p>
+        <p><strong>Phone:</strong> 0200 000 000 • <strong>Email:</strong> hello@zoebakery.example</p>
+        <p class="help">Replace contact details with yours before going live.</p>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Zoe Bakery. Baked with love.
+    </footer>
+  </main>
+
+  <script>
+    // Simple Cart
+    const state = { items: [] };
+    const fmt = n => `£${(Math.round(n*100)/100).toFixed(2)}`;
+
+    function renderCart(){
+      const list = document.getElementById('cartList');
+      const totalEl = document.getElementById('cartTotal');
+      list.innerHTML = '';
+      let total = 0;
+      state.items.forEach((it, idx)=>{
+        const li = document.createElement('li');
+        const left = document.createElement('div');
+        left.textContent = `${it.name} × ${it.qty}`;
+        const right = document.createElement('div');
+        const price = it.price * it.qty; total += price;
+        right.textContent = fmt(price);
+        li.appendChild(left); li.appendChild(right);
+        // controls
+        li.appendChild(document.createElement('div'));
+        li.style.position = 'relative';
+        const controls = document.createElement('div');
+        controls.style.position='absolute';controls.style.right='10px';controls.style.top='50%';controls.style.transform='translateY(-50%)';
+        const minus = document.createElement('button'); minus.textContent='−'; minus.className='btn mini';
+        const plus = document.createElement('button'); plus.textContent='+'; plus.className='btn mini';
+        const del = document.createElement('button'); del.textContent='✕'; del.className='btn mini';
+        minus.onclick=()=>{it.qty=Math.max(1,it.qty-1);renderCart();};
+        plus.onclick=()=>{it.qty++;renderCart();};
+        del.onclick=()=>{state.items.splice(idx,1);renderCart();};
+        controls.append(minus,plus,del); li.appendChild(controls);
+        list.appendChild(li);
+      });
+      totalEl.textContent = fmt(total);
+      document.getElementById('cartData').value = JSON.stringify(state.items);
+    }
+
+    function addToCart(data, qty){
+      const existing = state.items.find(i=>i.id===data.id);
+      if(existing){ existing.qty += qty; }
+      else{ state.items.push({ ...data, qty }); }
+      renderCart();
+    }
+
+    // Item cards interactions
+    document.querySelectorAll('.item').forEach(card=>{
+      const qtyEl = card.querySelector('[data-qty]');
+      let qty = 1; qtyEl.textContent = qty;
+      card.addEventListener('click', (e)=>{
+        const act = e.target.getAttribute('data-act');
+        if(!act) return;
+        if(act==='inc'){ qty++; qtyEl.textContent = qty; }
+        if(act==='dec'){ qty=Math.max(1,qty-1); qtyEl.textContent = qty; }
+        if(act==='add'){
+          const data = {
+            id: card.dataset.id,
+            name: card.dataset.name,
+            price: Number(card.dataset.price)
+          };
+          addToCart(data, qty); qty = 1; qtyEl.textContent = qty;
+        }
+      });
+    });
+
+    // Cart buttons
+    document.getElementById('clearCart').onclick=()=>{ state.items=[]; renderCart(); };
+    document.getElementById('checkoutBtn').onclick=()=>{
+      document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    };
+
+    // Compose order text
+    function orderSummary(){
+      const lines = state.items.map(i=>`- ${i.name} x${i.qty} = ${fmt(i.price*i.qty)}`);
+      const total = state.items.reduce((s,i)=>s+i.price*i.qty,0);
+      return lines.join('\n')+`\nTotal: ${fmt(total)}`;
+    }
+
+    function getCustomer(){
+      return {
+        name: document.getElementById('name').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        method: document.getElementById('method').value,
+        time: document.getElementById('time').value.trim(),
+        notes: document.getElementById('notes').value.trim(),
+      };
+    }
+
+    function ensureValid(){
+      if(state.items.length===0){ alert('Your cart is empty. Add some items first.'); return false; }
+      const c = getCustomer();
+      if(!c.name||!c.phone||!c.address){ alert('Please fill your name, phone and address.'); return false; }
+      return true;
+    }
+
+    // Email order via mailto
+    document.getElementById('emailOrder').onclick=()=>{
+      if(!ensureValid()) return;
+      const c = getCustomer();
+      const subject = encodeURIComponent(`Order for ${c.name} (${c.method})`);
+      const body = encodeURIComponent(
+        `Customer: ${c.name}\nPhone: ${c.phone}\nEmail: ${c.email}\nMethod: ${c.method}\nTime: ${c.time}\nAddress: ${c.address}\nNotes: ${c.notes}\n\nOrder:\n${orderSummary()}`
+      );
+      window.location.href = `mailto:hello@zoebakery.example?subject=${subject}&body=${body}`;
+    };
+
+    // WhatsApp order (opens WhatsApp with prefilled text)
+    document.getElementById('whatsappOrder').onclick=()=>{
+      if(!ensureValid()) return;
+      const c = getCustomer();
+      const text = encodeURIComponent(
+        `Zoe Bakery Order\n\n${orderSummary()}\n\nName: ${c.name}\nPhone: ${c.phone}\nMethod: ${c.method}\nTime: ${c.time}\nAddress: ${c.address}\nNotes: ${c.notes}`
+      );
+      // Replace 447000000000 with your WhatsApp number in full international format without +
+      const phoneNumber = '447000000000';
+      window.open(`https://wa.me/${phoneNumber}?text=${text}`, '_blank');
+    };
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Restore cart from localStorage
+    (function(){
+      try{
+        const saved = localStorage.getItem('zoe_cart');
+        if(saved){ state.items = JSON.parse(saved)||[]; renderCart(); }
+      }catch(_){}
+    })();
+    // Save cart on change
+    const save = ()=>{ try{ localStorage.setItem('zoe_cart', JSON.stringify(state.items)); }catch(_){} };
+    const mo = new MutationObserver(save); mo.observe(document.getElementById('cartList'),{childList:true,subtree:true});
+  </script>
+</body>
+</html>
